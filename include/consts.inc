@@ -1,0 +1,39 @@
+/* =========================================================================
+ * consts.inc - Constantes globales del proyecto
+ * Proyecto 2: Editor de imagenes y Esteganografia en ARM64
+ * Proposito: definir con nombre los valores numericos usados en varios
+ * modulos (syscalls, banderas de archivo, limites y offsets del BMP).
+ * Uso: cada modulo lo carga con   .include "consts.inc"
+ * Nota: .equ no genera codigo ni datos; el ensamblador sustituye el valor.
+ * ========================================================================= */
+
+/* ---- Numeros de syscall de Linux AArch64 (van en x8, luego svc #0) ---- */
+.equ SYS_OPENAT,   56            // openat(dirfd, ruta, flags, modo)
+.equ SYS_CLOSE,    57            // close(fd)
+.equ SYS_LSEEK,    62            // lseek(fd, desplazamiento, origen)
+.equ SYS_READ,     63            // read(fd, buffer, cantidad)
+.equ SYS_WRITE,    64            // write(fd, buffer, cantidad)
+.equ SYS_EXIT,     93            // exit(codigo)
+
+/* ---- Argumentos de openat ---- */
+.equ AT_FDCWD,     -100          // dirfd: rutas relativas al directorio actual
+.equ O_RDONLY,     0             // abrir solo para lectura
+.equ O_WCT,        0x241         // O_WRONLY | O_CREAT | O_TRUNC (crear/sobrescribir)
+.equ MODE_0644,    0x1A4         // permisos rw-r--r-- del archivo creado
+
+/* ---- Descriptores estandar ---- */
+.equ STDIN,        0             // entrada de teclado
+.equ STDOUT,       1             // salida de consola
+
+/* ---- Limites de memoria y de texto ---- */
+.equ IMG_MAX,      16777216      // tamano del buffer de imagen: 16 MB
+.equ PATH_MAX,     4096          // largo maximo de una ruta
+.equ MSG_MAX,      100           // largo maximo del mensaje oculto/extraido
+
+/* ---- Offsets de campos en la cabecera BMP (little-endian) ---- */
+.equ OFF_SIG,      0x00          // firma "BM" (2 bytes)
+.equ OFF_PIXOFF,   0x0A          // offset donde inician los pixeles (4 bytes)
+.equ OFF_WIDTH,    0x12          // ancho en pixeles (4 bytes)
+.equ OFF_HEIGHT,   0x16          // alto en pixeles (4 bytes, puede ser negativo)
+.equ OFF_BPP,      0x1C          // bits por pixel, debe ser 24 (2 bytes)
+.equ OFF_COMPR,    0x1E          // compresion, debe ser 0 (4 bytes)
