@@ -1,6 +1,5 @@
 /* =========================================================================
  * consts.inc - Constantes globales del proyecto
- * Proyecto 2: Editor de imagenes y Esteganografia en ARM64
  * Proposito: definir con nombre los valores numericos usados en varios
  * modulos (syscalls, banderas de archivo, limites y offsets del BMP).
  * Uso: cada modulo lo carga con   .include "consts.inc"
@@ -37,3 +36,17 @@
 .equ OFF_HEIGHT,   0x16          // alto en pixeles (4 bytes, puede ser negativo)
 .equ OFF_BPP,      0x1C          // bits por pixel, debe ser 24 (2 bytes)
 .equ OFF_COMPR,    0x1E          // compresion, debe ser 0 (4 bytes)
+
+/* ---- Caracteres ASCII y limites de texto ---- */
+.equ ASCII_SALTO_LINEA,   10     // 0x0A: fin de linea al pulsar Enter
+.equ ASCII_CERO,          48     // '0': base para convertir un digito a texto
+.equ NUMERO_MAX_DIGITOS,  20     // digitos maximos de un entero de 64 bits
+
+/* ---- Menu principal: numero de cada opcion ---- */
+.equ OPCION_SEPIA,        1      // aplicar filtro sepia
+.equ OPCION_GRISES,       2      // aplicar escala de grises
+.equ OPCION_NEGATIVO,     3      // aplicar negativo fotografico
+.equ OPCION_OCULTAR,      4      // ocultar mensaje en la imagen
+.equ OPCION_EXTRAER,      5      // extraer mensaje de la imagen
+.equ OPCION_SALIR,        6      // terminar el programa
+.equ OPCION_BUF_TAM,      16     // tamano del buffer donde se lee la opcion
