@@ -58,3 +58,7 @@
 .equ TAM_CABECERA_BMP,    54     // bytes de BITMAPFILEHEADER + BITMAPINFOHEADER
 .equ FIRMA_BM,            0x4D42 // "BM" leido como halfword little-endian
 .equ BPP_REQUERIDO,       24     // unico formato soportado: 24 bits por pixel
+
+/* ---- Archivo de salida ---- */
+.equ ASCII_PUNTO,         46     // '.': separa el nombre de la extension
+.equ RUTA_SALIDA_TAM,     PATH_MAX + 32   // ruta de entrada + sufijo + ".bmp"
