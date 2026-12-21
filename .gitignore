@@ -1,0 +1,10 @@
+# Archivos generados por make (se recrean con "make")
+build/
+
+# Ajustes locales de VS Code
+.vscode/
+
+# Archivos temporales de editores y del sistema
+*~
+*.swp
+.DS_Store
