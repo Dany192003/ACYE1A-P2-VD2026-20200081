@@ -50,3 +50,11 @@
 .equ OPCION_EXTRAER,      5      // extraer mensaje de la imagen
 .equ OPCION_SALIR,        6      // terminar el programa
 .equ OPCION_BUF_TAM,      16     // tamano del buffer donde se lee la opcion
+
+/* ---- Rutas ---- */
+.equ ASCII_BARRA,         47     // '/': toda ruta absoluta empieza con este caracter
+
+/* ---- Validacion de cabecera BMP ---- */
+.equ TAM_CABECERA_BMP,    54     // bytes de BITMAPFILEHEADER + BITMAPINFOHEADER
+.equ FIRMA_BM,            0x4D42 // "BM" leido como halfword little-endian
+.equ BPP_REQUERIDO,       24     // unico formato soportado: 24 bits por pixel
