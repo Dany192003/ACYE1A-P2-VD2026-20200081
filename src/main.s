@@ -6,10 +6,10 @@
  * Si algun paso falla, se vuelve a pedir la ruta (decision propia: el PDF
  * no indica que pasa tras el error).
  * Cada opcion del menu recarga buf_imagen desde el archivo original antes de
- * aplicar su filtro, para que las operaciones no se acumulen en memoria.
- * Opciones 1 (sepia), 2 (grises) y 3 (negativo) implementadas.
- * Las opciones 4 y 5 guardan por ahora una copia sin cambios (TEMPORAL)
- * hasta implementar la esteganografia. La opcion 6 termina el programa.
+ * aplicar su operacion, para que no se acumulen en memoria.
+ * Opciones 1 (sepia), 2 (grises), 3 (negativo) y 4 (ocultar) implementadas.
+ * La opcion 5 (extraer) guarda por ahora una copia sin cambios (TEMPORAL)
+ * hasta implementarla. La opcion 6 termina el programa.
  * ========================================================================= */
 
 .include "consts.inc"
@@ -21,6 +21,7 @@
 txt_main_sufijo_sepia:    .asciz "_sepia"
 txt_main_sufijo_grises:   .asciz "_grises"
 txt_main_sufijo_negativo: .asciz "_negativo"
+txt_main_sufijo_oculto:   .asciz "_oculto"
 txt_main_sufijo_prueba:   .asciz "_copia"      // TEMPORAL
 
 .section .text
@@ -50,13 +51,15 @@ main_bucle_menu:
     b.eq  main_aplicar_grises
     cmp   x0, #OPCION_NEGATIVO
     b.eq  main_aplicar_negativo
+    cmp   x0, #OPCION_OCULTAR
+    b.eq  main_ocultar_mensaje
 
-    // TEMPORAL: guardar una copia sin cambios (opciones 4 y 5)
+    // TEMPORAL: guardar una copia sin cambios (opcion 5)
     CARGAR_DIRECCION x1, txt_main_sufijo_prueba
     b     main_guardar_resultado
 
 main_aplicar_sepia:
-    bl    recargar_imagen_original        // partir siempre del BMP original
+    bl    recargar_imagen_original
     bl    trazar_sepia_primer_pixel
     bl    aplicar_filtro_sepia
     bl    trazar_primer_pixel_nuevo
@@ -64,7 +67,7 @@ main_aplicar_sepia:
     b     main_guardar_resultado
 
 main_aplicar_grises:
-    bl    recargar_imagen_original        // partir siempre del BMP original
+    bl    recargar_imagen_original
     bl    trazar_grises_primer_pixel
     bl    aplicar_filtro_grises
     bl    trazar_primer_pixel_nuevo
@@ -72,11 +75,22 @@ main_aplicar_grises:
     b     main_guardar_resultado
 
 main_aplicar_negativo:
-    bl    recargar_imagen_original        // partir siempre del BMP original
+    bl    recargar_imagen_original
     bl    trazar_negativo_primer_pixel
     bl    aplicar_filtro_negativo
     bl    trazar_primer_pixel_nuevo
     CARGAR_DIRECCION x1, txt_main_sufijo_negativo
+    b     main_guardar_resultado
+
+main_ocultar_mensaje:
+    bl    recargar_imagen_original        // PDF 3.6: no mezclar con filtros
+    bl    pedir_mensaje_ocultar           // x0 = longitud
+    cbz   x0, main_bucle_menu             // mensaje vacio: volver al menu (ya se informo)
+    bl    validar_capacidad_ocultar       // x0 = 1 si no cabe
+    cbnz  x0, main_bucle_menu             // no cabe: volver al menu (ya se informo)
+    CARGAR_DIRECCION x0, buf_mensaje_ocultar
+    bl    ocultar_mensaje_bmp
+    CARGAR_DIRECCION x1, txt_main_sufijo_oculto
 
 main_guardar_resultado:                   // x1 = sufijo del archivo de salida
     CARGAR_DIRECCION x0, buf_ruta_entrada
