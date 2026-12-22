@@ -8,4 +8,4 @@ build/
 *~
 *.swp
 .DS_Store
-tests/
+tests/tests/*_grises.bmp

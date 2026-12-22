@@ -62,3 +62,13 @@
 /* ---- Archivo de salida ---- */
 .equ ASCII_PUNTO,         46     // '.': separa el nombre de la extension
 .equ RUTA_SALIDA_TAM,     PATH_MAX + 32   // ruta de entrada + sufijo + ".bmp"
+
+/* ---- Filtros: aritmetica de punto fijo con factor 1024 (PDF 2.2 a 2.4) ---- */
+.equ BYTES_POR_PIXEL,        3     // B, G y R
+.equ ESCALA_DESPLAZAMIENTO,  10    // 1024 = 2^10: division por corrimiento
+.equ ESCALA_REDONDEO,        512   // medio divisor, para redondear al mas cercano
+
+/* ---- Escala de grises: pesos por canal de entrada (suman 1024) ---- */
+.equ K_GRIS_ROJO,            306   // 0.299 * 1024
+.equ K_GRIS_VERDE,           601   // 0.587 * 1024
+.equ K_GRIS_AZUL,            117   // 0.114 * 1024

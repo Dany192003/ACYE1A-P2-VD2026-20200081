@@ -5,8 +5,9 @@
  * validar cabecera -> calcular geometria -> menu.
  * Si algun paso falla, se vuelve a pedir la ruta (decision propia: el PDF
  * no indica que pasa tras el error).
- * Las opciones 1 a 5 guardan por ahora una copia sin cambios (TEMPORAL)
- * hasta implementarlas (fases 5 a 9). La opcion 6 termina el programa.
+ * Opcion 2 (grises) implementada. Las opciones 1, 3, 4 y 5 guardan por ahora
+ * una copia sin cambios (TEMPORAL) hasta implementarlas.
+ * La opcion 6 termina el programa.
  * ========================================================================= */
 
 .include "consts.inc"
@@ -15,6 +16,7 @@
 .global _start
 
 .section .data
+txt_main_sufijo_grises: .asciz "_grises"
 txt_main_sufijo_prueba: .asciz "_copia"      // TEMPORAL
 
 .section .text
@@ -38,10 +40,21 @@ main_bucle_menu:
     cmp   x0, #OPCION_SALIR
     b.eq  main_salir                      // opcion 6: terminar
     cbz   x0, main_bucle_menu             // invalida: el error ya se informo
+    cmp   x0, #OPCION_GRISES
+    b.eq  main_aplicar_grises
 
-    // TEMPORAL: guardar una copia sin cambios (opciones 1 a 5)
-    CARGAR_DIRECCION x0, buf_ruta_entrada
+    // TEMPORAL: guardar una copia sin cambios (opciones 1, 3, 4 y 5)
     CARGAR_DIRECCION x1, txt_main_sufijo_prueba
+    b     main_guardar_resultado
+
+main_aplicar_grises:
+    bl    trazar_grises_primer_pixel
+    bl    aplicar_filtro_grises
+    bl    trazar_primer_pixel_nuevo
+    CARGAR_DIRECCION x1, txt_main_sufijo_grises
+
+main_guardar_resultado:                   // x1 = sufijo del archivo de salida
+    CARGAR_DIRECCION x0, buf_ruta_entrada
     bl    construir_ruta_salida           // x0 = ruta de salida
     bl    guardar_archivo_bmp
     b     main_bucle_menu                 // volver al menu tras cada operacion
