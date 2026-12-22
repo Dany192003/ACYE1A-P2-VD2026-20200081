@@ -83,3 +83,6 @@
 .equ K_SEPIA_B_R,   279          // B' = 279*R + 547*G + 134*B
 .equ K_SEPIA_B_G,   547
 .equ K_SEPIA_B_B,   134
+
+/* ---- Negativo: mascara de inversion por canal (PDF 2.3) ---- */
+.equ MASCARA_NEGATIVO,       0xFF   // R' = R XOR 0xFF = 255 - R

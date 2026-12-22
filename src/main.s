@@ -7,9 +7,9 @@
  * no indica que pasa tras el error).
  * Cada opcion del menu recarga buf_imagen desde el archivo original antes de
  * aplicar su filtro, para que las operaciones no se acumulen en memoria.
- * Opciones 1 (sepia) y 2 (grises) implementadas. Las opciones 3, 4 y 5
- * guardan por ahora una copia sin cambios (TEMPORAL) hasta implementarlas.
- * La opcion 6 termina el programa.
+ * Opciones 1 (sepia), 2 (grises) y 3 (negativo) implementadas.
+ * Las opciones 4 y 5 guardan por ahora una copia sin cambios (TEMPORAL)
+ * hasta implementar la esteganografia. La opcion 6 termina el programa.
  * ========================================================================= */
 
 .include "consts.inc"
@@ -18,9 +18,10 @@
 .global _start
 
 .section .data
-txt_main_sufijo_sepia:  .asciz "_sepia"
-txt_main_sufijo_grises: .asciz "_grises"
-txt_main_sufijo_prueba: .asciz "_copia"      // TEMPORAL
+txt_main_sufijo_sepia:    .asciz "_sepia"
+txt_main_sufijo_grises:   .asciz "_grises"
+txt_main_sufijo_negativo: .asciz "_negativo"
+txt_main_sufijo_prueba:   .asciz "_copia"      // TEMPORAL
 
 .section .text
 _start:
@@ -47,8 +48,10 @@ main_bucle_menu:
     b.eq  main_aplicar_sepia
     cmp   x0, #OPCION_GRISES
     b.eq  main_aplicar_grises
+    cmp   x0, #OPCION_NEGATIVO
+    b.eq  main_aplicar_negativo
 
-    // TEMPORAL: guardar una copia sin cambios (opciones 3, 4 y 5)
+    // TEMPORAL: guardar una copia sin cambios (opciones 4 y 5)
     CARGAR_DIRECCION x1, txt_main_sufijo_prueba
     b     main_guardar_resultado
 
@@ -64,6 +67,14 @@ main_aplicar_grises:
     bl    aplicar_filtro_grises
     bl    trazar_primer_pixel_nuevo
     CARGAR_DIRECCION x1, txt_main_sufijo_grises
+    b     main_guardar_resultado
+
+main_aplicar_negativo:
+    bl    recargar_imagen_original        // partir siempre del BMP original
+    bl    trazar_negativo_primer_pixel
+    bl    aplicar_filtro_negativo
+    bl    trazar_primer_pixel_nuevo
+    CARGAR_DIRECCION x1, txt_main_sufijo_negativo
 
 main_guardar_resultado:                   // x1 = sufijo del archivo de salida
     CARGAR_DIRECCION x0, buf_ruta_entrada
