@@ -1,5 +1,5 @@
 /* =========================================================================
- * trace.s - Traza del calculo del primer pixel
+ * traza_grises.s - Traza del calculo del primer pixel (escala de grises)
  * Proyecto 2: Editor de imagenes y Esteganografia en ARM64
  * El PDF (3.2, IMPORTANTE) pide imprimir cada paso del calculo, desde la
  * matriz RGB inicial hasta los valores nuevos, solo para el primer pixel
@@ -9,7 +9,8 @@
  *                                (se llama ANTES de aplicar el filtro)
  *   trazar_primer_pixel_nuevo    imprime el pixel resultante leido del buffer
  *                                (se llama DESPUES de aplicar el filtro)
- * Necesita: consts.inc, macros.inc, io.s, bmp.s
+ * Necesita: consts.inc, macros.inc, consola_imprimir.s, traza_comun.s,
+ *           datos_imagen.s
  * ========================================================================= */
 
 .include "consts.inc"
@@ -20,8 +21,6 @@
 
 /* ---- Textos del modulo ---- */
 .section .data
-txt_traza_salto:
-    .asciz "\n"
 txt_traza_titulo_grises:
     .asciz "\n--- Traza del primer píxel: escala de grises ---\n"
 txt_traza_original_azul:
@@ -52,40 +51,6 @@ txt_traza_nuevo_rojo:
     .asciz "Píxel nuevo     R' = "
 
 .section .text
-
-/* -------------------------------------------------------------------------
- * _direccion_primer_pixel  (rutina privada)
- * Entradas : ninguna
- * Salidas  : x0 = direccion del primer pixel (buf_imagen + offset de pixeles)
- * Modifica : x0, x1
- * ------------------------------------------------------------------------- */
-_direccion_primer_pixel:
-    CARGAR_DIRECCION x0, buf_imagen
-    CARGAR_DIRECCION x1, var_offset_pixeles
-    ldr   x1, [x1]
-    add   x0, x0, x1
-    ret
-
-/* -------------------------------------------------------------------------
- * _imprimir_dato_traza  (rutina privada)
- * Imprime un texto, un numero sin signo en decimal y un salto de linea.
- * Entradas : x0 = texto (cadena con 0x00), x1 = numero
- * Salidas  : ninguna
- * Modifica : x0-x5, x8 (por las rutinas de io.s); preserva x19, x29, x30
- * ------------------------------------------------------------------------- */
-_imprimir_dato_traza:
-    stp   x29, x30, [sp, #-16]!           // guardar FP y LR
-    mov   x29, sp
-    str   x19, [sp, #-16]!                // guardar x19 (16 bytes por alineacion)
-    mov   x19, x1                         // conservar el numero durante imprimir_cadena
-    bl    imprimir_cadena                 // imprime el texto
-    mov   x0, x19
-    bl    imprimir_numero_decimal         // imprime el numero
-    CARGAR_DIRECCION x0, txt_traza_salto
-    bl    imprimir_cadena                 // salto de linea
-    ldr   x19, [sp], #16                  // restaurar x19
-    ldp   x29, x30, [sp], #16             // restaurar FP y LR
-    ret
 
 /* -------------------------------------------------------------------------
  * trazar_grises_primer_pixel

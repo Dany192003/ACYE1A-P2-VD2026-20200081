@@ -17,13 +17,13 @@ AS      = aarch64-linux-gnu-as
 LD      = aarch64-linux-gnu-ld
 
 # -g: simbolos de depuracion para GDB
-# -I include: carpeta donde se busca consts.inc
+# -I include: carpeta donde se busca consts.inc y macros.inc
 ASFLAGS = -g -I include
 
-# Todos los .s de src/ se detectan automaticamente
-SRC     = $(wildcard src/*.s)
+# Todos los .s de src/ y de sus subcarpetas se detectan automaticamente
+SRC     = $(shell find src -name '*.s')
 
-# Cada src/x.s genera su objeto build/x.o
+# Cada src/<carpeta>/x.s genera su objeto build/<carpeta>/x.o
 OBJ     = $(patsubst src/%.s,build/%.o,$(SRC))
 
 # Ejecutable final (ELF ARM64)
@@ -36,13 +36,10 @@ all: $(TARGET)
 $(TARGET): $(OBJ)
 > $(LD) -o $@ $(OBJ)
 
-# Ensamblar un .s en su .o; 'build' debe existir antes (dependencia de orden)
-build/%.o: src/%.s | build
+# Ensamblar un .s en su .o; crea antes la subcarpeta de destino en build/
+build/%.o: src/%.s
+> mkdir -p $(dir $@)
 > $(AS) $(ASFLAGS) -o $@ $<
-
-# Crear la carpeta de salida
-build:
-> mkdir -p build
 
 # Ejecutar el programa en modo usuario de QEMU
 run: $(TARGET)

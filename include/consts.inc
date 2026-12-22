@@ -72,3 +72,14 @@
 .equ K_GRIS_ROJO,            306   // 0.299 * 1024
 .equ K_GRIS_VERDE,           601   // 0.587 * 1024
 .equ K_GRIS_AZUL,            117   // 0.114 * 1024
+
+/* ---- Sepia: pesos por canal, K_SEPIA_<salida>_<entrada> (PDF 2.3) ---- */
+.equ K_SEPIA_R_R,   402          // R' = 402*R + 787*G + 194*B
+.equ K_SEPIA_R_G,   787
+.equ K_SEPIA_R_B,   194
+.equ K_SEPIA_G_R,   357          // G' = 357*R + 702*G + 172*B
+.equ K_SEPIA_G_G,   702
+.equ K_SEPIA_G_B,   172
+.equ K_SEPIA_B_R,   279          // B' = 279*R + 547*G + 134*B
+.equ K_SEPIA_B_G,   547
+.equ K_SEPIA_B_B,   134

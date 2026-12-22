@@ -1,29 +1,18 @@
 /* =========================================================================
- * menu.s - Menu principal
+ * menu_opcion.s - Lectura y validacion de la opcion del menu
+ * Proyecto 2: Editor de imagenes y Esteganografia en ARM64
  * Rutinas publicas:
- *   mostrar_menu_principal   imprime el menu de 6 opciones (PDF 3.2)
- *   leer_opcion_menu         lee y valida la opcion elegida
- * Necesita: consts.inc, macros.inc, io.s
+ *   leer_opcion_menu   lee y valida la opcion elegida (1 a 6)
+ * Necesita: consts.inc, macros.inc, consola_leer.s, consola_imprimir.s
  * ========================================================================= */
 
 .include "consts.inc"
 .include "macros.inc"
 
-.global mostrar_menu_principal
 .global leer_opcion_menu
 
 /* ---- Datos propios del modulo ---- */
 .section .data
-txt_menu_principal:
-    .ascii "\n==== MENU PRINCIPAL ====\n"
-    .ascii "1. Aplicar filtro sepia\n"
-    .ascii "2. Aplicar escala de grises\n"
-    .ascii "3. Aplicar negativo fotográfico\n"
-    .ascii "4. Ocultar mensaje en la imagen\n"
-    .ascii "5. Extraer mensaje de la imagen\n"
-    .ascii "6. Salir\n"
-    .ascii "========================\n"
-    .asciz "Seleccione una opción: "
 txt_error_opcion_invalida:
     .asciz "Error: opción inválida. Ingrese un número del 1 al 6.\n"
 
@@ -31,21 +20,6 @@ txt_error_opcion_invalida:
 buf_opcion: .skip OPCION_BUF_TAM         // texto escrito por el usuario
 
 .section .text
-
-/* -------------------------------------------------------------------------
- * mostrar_menu_principal
- * Imprime el menu principal con la peticion de opcion al final.
- * Entradas : ninguna
- * Salidas  : ninguna
- * Modifica : x0-x2, x8 (por imprimir_cadena); preserva x29 y x30
- * ------------------------------------------------------------------------- */
-mostrar_menu_principal:
-    stp   x29, x30, [sp, #-16]!           // guardar FP y LR (se llama a otra rutina)
-    mov   x29, sp
-    CARGAR_DIRECCION x0, txt_menu_principal
-    bl    imprimir_cadena
-    ldp   x29, x30, [sp], #16             // restaurar FP y LR
-    ret
 
 /* -------------------------------------------------------------------------
  * leer_opcion_menu

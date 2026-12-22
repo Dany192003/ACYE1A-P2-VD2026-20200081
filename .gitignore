@@ -1,5 +1,6 @@
 # Archivos generados por make (se recrean con "make")
 build/
+*.o
 
 # Ajustes locales de VS Code
 .vscode/
@@ -8,4 +9,10 @@ build/
 *~
 *.swp
 .DS_Store
-tests/tests/*_grises.bmp
+
+# Salidas de los filtros y la esteganografía (se regeneran ejecutando el programa)
+tests/*_sepia.bmp
+tests/*_grises.bmp
+tests/*_negativo.bmp
+tests/*_oculto.bmp
+tests/*_copia.bmp
