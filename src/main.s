@@ -57,7 +57,9 @@ main_bucle_menu:
 
 main_aplicar_sepia:
     bl    recargar_imagen_original        // partir siempre del BMP original
+    bl    trazar_sepia_primer_pixel
     bl    aplicar_filtro_sepia
+    bl    trazar_primer_pixel_nuevo
     CARGAR_DIRECCION x1, txt_main_sufijo_sepia
     b     main_guardar_resultado
 
