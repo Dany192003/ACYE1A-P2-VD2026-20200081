@@ -86,3 +86,6 @@
 
 /* ---- Negativo: mascara de inversion por canal (PDF 2.3) ---- */
 .equ MASCARA_NEGATIVO,       0xFF   // R' = R XOR 0xFF = 255 - R
+
+/* ---- Esteganografia: limite de extraccion (PDF 3.2.1) ---- */
+.equ LIMITE_EXTRACCION,  100   // maximo de caracteres a extraer
