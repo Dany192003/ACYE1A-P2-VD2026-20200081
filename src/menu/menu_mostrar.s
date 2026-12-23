@@ -1,6 +1,5 @@
 /* =========================================================================
  * menu_mostrar.s - Impresion del menu principal
- * Proyecto 2: Editor de imagenes y Esteganografia en ARM64
  * Rutinas publicas:
  *   mostrar_menu_principal   imprime el menu de 6 opciones (PDF 3.2)
  * Necesita: consts.inc, macros.inc, consola_imprimir.s

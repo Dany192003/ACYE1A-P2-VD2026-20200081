@@ -1,6 +1,5 @@
 /* =========================================================================
  * datos_imagen.s - Memoria compartida de la imagen
- * Proyecto 2: Editor de imagenes y Esteganografia en ARM64
  * Reserva el buffer donde se carga el BMP y las variables de su geometria.
  * Es el unico lugar donde se definen; los demas modulos las usan por nombre.
  * Datos publicos:

@@ -1,6 +1,5 @@
 /* =========================================================================
  * ruta_salida.s - Ruta del archivo BMP de salida
- * Proyecto 2: Editor de imagenes y Esteganografia en ARM64
  * El archivo original nunca se modifica: el resultado se guarda en un
  * archivo nuevo (PDF 3.2).
  * Rutinas publicas:

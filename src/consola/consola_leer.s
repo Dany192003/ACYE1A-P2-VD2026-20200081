@@ -1,6 +1,5 @@
 /* =========================================================================
  * consola_leer.s - Entrada por consola
- * Proyecto 2: Editor de imagenes y Esteganografia en ARM64
  * Rutinas publicas:
  *   leer_linea   lee una linea de stdin, terminada en 0x00
  * Solo usa syscalls de Linux (sin libc).

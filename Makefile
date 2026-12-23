@@ -1,6 +1,4 @@
 # ==========================================================================
-# Makefile - Proyecto 2: Editor de imagenes y Esteganografia en ARM64
-# Curso: Arquitectura de Computadores y Ensambladores 1 - USAC
 # Proposito: ensamblar, enlazar, ejecutar y depurar el programa.
 # Uso (siempre desde la raiz del proyecto):
 #   make         compila todo
@@ -52,6 +50,9 @@ debug: $(TARGET)
 # Eliminar archivos generados
 clean:
 > rm -rf build
+
+car:
+> mkdir -p build
 
 # Reglas que no corresponden a archivos reales
 .PHONY: all run debug clean

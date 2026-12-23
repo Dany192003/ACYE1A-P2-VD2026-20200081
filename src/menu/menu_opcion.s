@@ -1,6 +1,5 @@
 /* =========================================================================
  * menu_opcion.s - Lectura y validacion de la opcion del menu
- * Proyecto 2: Editor de imagenes y Esteganografia en ARM64
  * Rutinas publicas:
  *   leer_opcion_menu   lee y valida la opcion elegida (1 a 6)
  * Necesita: consts.inc, macros.inc, consola_leer.s, consola_imprimir.s

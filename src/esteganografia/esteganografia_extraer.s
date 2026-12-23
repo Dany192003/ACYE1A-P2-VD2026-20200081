@@ -1,14 +1,13 @@
 /* =========================================================================
  * esteganografia_extraer.s - Extraer mensaje del LSB de la imagen
- * Proyecto 2: Editor de imagenes y Esteganografia en ARM64
- * PDF 3.2: 1 caracter ASCII = 8 bits = 8 bytes de imagen (1 bit por byte).
- * PDF 3.5: el mensaje termina en un byte 0x00 (terminador).
- * PDF 3.2.1: si no aparece el nulo tras LIMITE_EXTRACCION caracteres, la
+ * - 1 caracter ASCII = 8 bits = 8 bytes de imagen (1 bit por byte).
+ * - el mensaje termina en un byte 0x00 (terminador).
+ * - si no aparece el nulo tras LIMITE_EXTRACCION caracteres, la
  *            extraccion se detiene y se informa el error.
- * Recorre la matriz fila por fila respetando el stride (PDF 1.5: saltar
+ * Recorre la matriz fila por fila respetando el stride (saltar
  * el padding). Reconstruye cada byte leyendo el LSB de 8 bytes consecutivos
  * de la matriz. Imprime el mensaje en consola (no guarda archivo: el
- * resultado de extraer es el mensaje, PDF 3.2).
+ * resultado de extraer es el mensaje).
  * Rutinas publicas:
  *   extraer_mensaje_bmp   lee el mensaje del LSB y lo imprime
  * Necesita: consts.inc, macros.inc, consola_imprimir.s, datos_imagen.s

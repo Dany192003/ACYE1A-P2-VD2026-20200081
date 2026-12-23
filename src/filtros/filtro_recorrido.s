@@ -1,6 +1,5 @@
 /* =========================================================================
  * filtro_recorrido.s - Recorrido de pixeles saltando el relleno
- * Proyecto 2: Editor de imagenes y Esteganografia en ARM64
  * Rutinas publicas:
  *   _aplicar_filtro_por_pixel   recorre la matriz de pixeles saltando el
  *                               relleno y llama a una rutina de pixel por

@@ -1,6 +1,5 @@
 /* =========================================================================
  * bmp_cargar.s - Carga del archivo BMP en memoria
- * Proyecto 2: Editor de imagenes y Esteganografia en ARM64
  * Rutinas publicas:
  *   cargar_archivo_bmp        abre el archivo y lo copia completo a buf_imagen
  *   recargar_imagen_original  vuelve a cargar buf_imagen desde el original

@@ -1,7 +1,6 @@
 /* =========================================================================
  * filtro_sepia.s - Filtro sepia
- * Proyecto 2: Editor de imagenes y Esteganografia en ARM64
- * Solo aritmetica entera y corrimientos (PDF 3.4): sin punto flotante ni NEON.
+ * Solo aritmetica entera y corrimientos: sin punto flotante ni NEON.
  * Rutinas publicas:
  *   aplicar_filtro_sepia   aplica el filtro sepia a toda la imagen
  * Rutinas privadas:

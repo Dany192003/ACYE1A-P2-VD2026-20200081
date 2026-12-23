@@ -1,6 +1,5 @@
 /* =========================================================================
  * bmp_guardar.s - Escritura del archivo BMP de salida
- * Proyecto 2: Editor de imagenes y Esteganografia en ARM64
  * Rutinas publicas:
  *   guardar_archivo_bmp   escribe buf_imagen completo en un archivo nuevo
  * La cabecera es la misma que la del archivo original (PDF 3.2).

@@ -1,6 +1,5 @@
 /* =========================================================================
  * bmp_cabecera.s - Validacion de la cabecera BMP
- * Proyecto 2: Editor de imagenes y Esteganografia en ARM64
  * Rutinas publicas:
  *   validar_cabecera_bmp   valida firma, bits por pixel, compresion y
  *                          dimensiones (PDF 1.7 y 3.2.1)
@@ -32,7 +31,7 @@ txt_error_dimension_grande:
 
 /* -------------------------------------------------------------------------
  * validar_cabecera_bmp
- * Comprueba que buf_imagen contenga un BMP soportado (PDF 1.7 y 3.2.1):
+ * Comprueba que buf_imagen contenga un BMP soportado:
  * tamano minimo, firma "BM", 24 bits por pixel, compresion 0, ancho y alto
  * distintos de 0. El alto puede ser negativo (se usa su valor absoluto).
  * Rechaza dimensiones mayores que IMG_MAX para evitar desbordes de calculo.

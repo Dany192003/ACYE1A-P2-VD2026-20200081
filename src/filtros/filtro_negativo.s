@@ -1,8 +1,7 @@
 /* =========================================================================
  * filtro_negativo.s - Filtro de negativo fotografico
- * Proyecto 2: Editor de imagenes y Esteganografia en ARM64
- * Solo aritmetica entera y operaciones de bits (PDF 3.4): sin punto flotante.
- * El negativo invierte cada canal respecto a 255 (PDF 2.3):
+ * Solo aritmetica entera y operaciones de bits: sin punto flotante.
+ * El negativo invierte cada canal respecto a 255:
  *   R' = 255 - R = R XOR 0xFF
  *   G' = 255 - G = G XOR 0xFF
  *   B' = 255 - B = B XOR 0xFF

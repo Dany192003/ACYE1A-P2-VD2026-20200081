@@ -1,6 +1,5 @@
 /* =========================================================================
  * bmp_geometria.s - Geometria de la matriz de pixeles
- * Proyecto 2: Editor de imagenes y Esteganografia en ARM64
  * Rutinas publicas:
  *   calcular_geometria_bmp   calcula ancho, alto absoluto, stride y offset de
  *                            pixeles, y comprueba que el offset sea valido
@@ -23,7 +22,7 @@ txt_error_offset_pixeles:
 /* -------------------------------------------------------------------------
  * calcular_geometria_bmp
  * Calcula y guarda ancho, alto absoluto, stride y offset de pixeles.
- *   stride = ((ancho * 3 + 3) / 4) * 4      (PDF 1.5)
+ *   stride = ((ancho * 3 + 3) / 4) * 4      
  * Comprueba que el offset sea valido: no menor que la cabecera y que la
  * matriz de pixeles (stride * alto) quepa en el archivo (PDF 3.2.1).
  * Requiere que validar_cabecera_bmp haya devuelto 0.

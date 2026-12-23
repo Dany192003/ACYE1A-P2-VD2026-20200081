@@ -1,6 +1,5 @@
 /* =========================================================================
  * ruta_entrada.s - Ruta del archivo BMP de entrada
- * Proyecto 2: Editor de imagenes y Esteganografia en ARM64
  * Rutinas publicas:
  *   pedir_ruta_imagen       pide la ruta del BMP al usuario
  *   validar_ruta_absoluta   comprueba que la ruta empiece con '/' (PDF 3.2)

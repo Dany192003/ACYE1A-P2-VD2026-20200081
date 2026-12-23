@@ -1,11 +1,11 @@
 /* =========================================================================
  * esteganografia_ocultar.s - Ocultar mensaje en el LSB de la imagen
  * Proyecto 2: Editor de imagenes y Esteganografia en ARM64
- * PDF 3.2: 1 caracter ASCII = 8 bits = 8 bytes de imagen (1 bit por byte).
- * PDF 3.3: validar espacio disponible antes de ocultar; modificar solo el
- *          LSB de cada byte para mantener la apariencia visual.
- * PDF 3.5: terminador 0x00 al final del mensaje.
- * PDF 3.6: no mezclar con filtros -> se recarga el original antes.
+ * - 1 caracter ASCII = 8 bits = 8 bytes de imagen (1 bit por byte).
+ * - validar espacio disponible antes de ocultar; modificar solo el
+ *            LSB de cada byte para mantener la apariencia visual.
+ * - terminador 0x00 al final del mensaje.
+ * - no mezclar con filtros -> se recarga el original antes.
  * Rutinas publicas:
  *   pedir_mensaje_ocultar      pide el mensaje al usuario con leer_linea
  *   validar_capacidad_ocultar  comprueba que (len+1)*8 quepa en la imagen
@@ -42,7 +42,7 @@ buf_mensaje_ocultar: .skip MSG_MAX     // mensaje escrito por el usuario
 
 /* -------------------------------------------------------------------------
  * pedir_mensaje_ocultar
- * Pide el mensaje al usuario con leer_linea (PDF 3.2.1: entrada por consola).
+ * Pide el mensaje al usuario con leer_linea (entrada por consola).
  * Entradas : ninguna
  * Salidas  : x0 = longitud del mensaje (0 si vacio o error)
  * Modifica : x0-x2, x8, x9 (por imprimir_cadena y leer_linea); preserva x29, x30
@@ -62,7 +62,7 @@ pedir_mensaje_ocultar:
  * validar_capacidad_ocultar
  * PDF 3.3: antes de ocultar, verificar que el mensaje quepa en la imagen.
  * PDF 3.2: cada caracter ocupa 8 bytes de imagen (1 bit por byte).
- * Necesita (len + 1) * 8 bytes (el +1 es el terminador 0x00 del PDF 3.5).
+ * Necesita (len + 1) * 8 bytes (el +1 es el terminador 0x00).
  * Bytes disponibles = ancho * 3 * alto (sin contar el padding, que no se usa).
  * Entradas : x0 = longitud del mensaje (sin contar el terminador)
  * Salidas  : x0 = 0 si hay capacidad, 1 si no (ya imprimio el error)
@@ -116,7 +116,7 @@ capacidad_fin:
  * Oculta el mensaje en el LSB de los bytes de la matriz de pixeles.
  * Recorre fila por fila respetando el stride (PDF 1.5: saltar el padding).
  * Para cada byte del mensaje (incluido el terminador 0x00), reparte sus 8
- * bits en 8 bytes consecutivos de la matriz (PDF 3.2 y 3.3).
+ * bits en 8 bytes consecutivos de la matriz.
  * Entradas : x0 = puntero al mensaje (cadena con 0x00)
  * Salidas  : ninguna
  * Modifica : x0-x9 (temporales); preserva x19-x26, x29, x30

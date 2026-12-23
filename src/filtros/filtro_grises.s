@@ -1,7 +1,6 @@
 /* =========================================================================
  * filtro_grises.s - Filtro de escala de grises
- * Proyecto 2: Editor de imagenes y Esteganografia en ARM64
- * Solo aritmetica entera y corrimientos (PDF 3.4): sin punto flotante ni NEON.
+ * Solo aritmetica entera y corrimientos: sin punto flotante ni NEON.
  * Rutinas publicas:
  *   aplicar_filtro_grises   convierte toda la imagen a escala de grises
  * Rutinas privadas:
@@ -18,10 +17,10 @@
 
 /* -------------------------------------------------------------------------
  * filtro_grises_pixel
- * Y = (306*R + 601*G + 117*B + 512) >> 10   (PDF 2.3 y 2.4)
+ * Y = (306*R + 601*G + 117*B + 512) >> 10 
  * Los tres canales de salida valen Y. Como los pesos suman exactamente 1024,
  * el maximo es (1024*255 + 512) >> 10 = 255: la saturacion nunca altera el
- * resultado (PDF 2.4, paso 4) y por eso se omite.
+ * resultado y por eso se omite.
  * Entradas : x0 = direccion del pixel
  * Salidas  : ninguna (reescribe B, G y R del pixel con Y)
  * Modifica : w1-w5 (temporales)

@@ -1,6 +1,5 @@
 /* =========================================================================
  * consola_imprimir.s - Salida por consola
- * Proyecto 2: Editor de imagenes y Esteganografia en ARM64
  * Rutinas publicas:
  *   imprimir_cadena          escribe una cadena terminada en 0x00 en stdout
  *   imprimir_numero_decimal  escribe un numero sin signo en decimal
