@@ -1,7 +1,6 @@
 /* =========================================================================
  * main.s - Programa principal
- * Proyecto 2: Editor de imagenes y Esteganografia en ARM64
- * Flujo (PDF 3.2): pedir ruta -> validar ruta -> cargar imagen ->
+ * Flujo: pedir ruta -> validar ruta -> cargar imagen ->
  * validar cabecera -> calcular geometria -> menu.
  * Si algun paso falla, se vuelve a pedir la ruta (decision propia: el PDF
  * no indica que pasa tras el error).
@@ -27,22 +26,22 @@ _start:
 main_pedir_imagen:
     bl    pedir_ruta_imagen
     CARGAR_DIRECCION x0, buf_ruta_entrada
-    bl    validar_ruta_absoluta           // 0 = ruta absoluta
-    cbnz  x0, main_pedir_imagen           // ruta relativa: volver a pedir
+    bl    validar_ruta_absoluta
+    cbnz  x0, main_pedir_imagen
     CARGAR_DIRECCION x0, buf_ruta_entrada
-    bl    cargar_archivo_bmp              // 0 = imagen cargada en buf_imagen
-    cbnz  x0, main_pedir_imagen           // fallo al abrir o leer: volver a pedir
-    bl    validar_cabecera_bmp            // 0 = cabecera valida
-    cbnz  x0, main_pedir_imagen           // BMP no soportado: volver a pedir
-    bl    calcular_geometria_bmp          // 0 = geometria calculada
-    cbnz  x0, main_pedir_imagen           // offset invalido: volver a pedir
+    bl    cargar_archivo_bmp
+    cbnz  x0, main_pedir_imagen
+    bl    validar_cabecera_bmp
+    cbnz  x0, main_pedir_imagen
+    bl    calcular_geometria_bmp
+    cbnz  x0, main_pedir_imagen
 
 main_bucle_menu:
     bl    mostrar_menu_principal
-    bl    leer_opcion_menu                // x0 = opcion 1..6, o 0 si invalida
+    bl    leer_opcion_menu
     cmp   x0, #OPCION_SALIR
-    b.eq  main_salir                      // opcion 6: terminar
-    cbz   x0, main_bucle_menu             // invalida: el error ya se informo
+    b.eq  main_salir
+    cbz   x0, main_bucle_menu
     cmp   x0, #OPCION_SEPIA
     b.eq  main_aplicar_sepia
     cmp   x0, #OPCION_GRISES
@@ -53,8 +52,7 @@ main_bucle_menu:
     b.eq  main_ocultar_mensaje
     cmp   x0, #OPCION_EXTRAER
     b.eq  main_extraer_mensaje
-
-    b     main_bucle_menu                 // no deberia llegar aqui
+    b     main_bucle_menu
 
 main_aplicar_sepia:
     bl    recargar_imagen_original
@@ -81,28 +79,30 @@ main_aplicar_negativo:
     b     main_guardar_resultado
 
 main_ocultar_mensaje:
-    bl    recargar_imagen_original        // PDF 3.6: no mezclar con filtros
-    bl    pedir_mensaje_ocultar           // x0 = longitud
-    cbz   x0, main_bucle_menu             // mensaje vacio: volver al menu
-    bl    validar_capacidad_ocultar       // x0 = 1 si no cabe
-    cbnz  x0, main_bucle_menu             // no cabe: volver al menu
+    bl    recargar_imagen_original
+    bl    pedir_mensaje_ocultar
+    cbz   x0, main_bucle_menu
+    bl    validar_capacidad_ocultar
+    cbnz  x0, main_bucle_menu
     CARGAR_DIRECCION x0, buf_mensaje_ocultar
     bl    ocultar_mensaje_bmp
+    CARGAR_DIRECCION x0, buf_mensaje_ocultar
+    bl    trazar_ocultar_segundo_caracter
     CARGAR_DIRECCION x1, txt_main_sufijo_oculto
     b     main_guardar_resultado
 
 main_extraer_mensaje:
-    bl    recargar_imagen_original        // PDF 3.6: no mezclar con filtros
-    bl    extraer_mensaje_bmp             // imprime el mensaje; no guarda archivo
-    b     main_bucle_menu                 // volver al menu
+    bl    recargar_imagen_original
+    bl    extraer_mensaje_bmp
+    b     main_bucle_menu
 
-main_guardar_resultado:                   // x1 = sufijo del archivo de salida
+main_guardar_resultado:
     CARGAR_DIRECCION x0, buf_ruta_entrada
-    bl    construir_ruta_salida           // x0 = ruta de salida
+    bl    construir_ruta_salida
     bl    guardar_archivo_bmp
-    b     main_bucle_menu                 // volver al menu tras cada operacion
+    b     main_bucle_menu
 
 main_salir:
-    mov   x8, #SYS_EXIT                   // exit(0)
+    mov   x8, #SYS_EXIT
     mov   x0, #0
     svc   #0
