@@ -1,7 +1,6 @@
 /* =========================================================================
  * main.s - Programa principal
- * Proyecto 2: Editor de imagenes y Esteganografia en ARM64
- * Flujo (PDF 3.2): pedir ruta -> validar ruta -> cargar imagen ->
+ * Flujo  pedir ruta -> validar ruta -> cargar imagen ->
  * validar cabecera -> calcular geometria -> menu.
  * Si algun paso falla, se vuelve a pedir la ruta (decision propia: el PDF
  * no indica que pasa tras el error).

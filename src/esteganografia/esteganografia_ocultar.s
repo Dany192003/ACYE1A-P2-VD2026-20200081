@@ -25,11 +25,11 @@
 /* ---- Textos del modulo ---- */
 .section .data
 txt_pedir_mensaje:
-    .asciz "Ingrese el mensaje a ocultar (máx. 99 caracteres): "
+    .asciz "Ingrese el mensaje a ocultar"
 txt_error_mensaje_vacio:
     .asciz "Error: el mensaje no puede estar vacío.\n"
 txt_error_capacidad:
-    .asciz "Error: el mensaje no cabe en la imagen (capacidad insuficiente).\n"
+    .asciz "Error: el mensaje no cabe en la imagen capacidad insuficiente.\n"
 txt_ocultar_ok:
     .asciz "Mensaje oculto en la imagen.\n"
 
