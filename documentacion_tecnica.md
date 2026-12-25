@@ -594,4 +594,4 @@ Limitaciones conocidas:
 | Menú de 6 opciones que vuelve tras cada operación | `main.s` |
 | Impresión del cálculo del primer píxel y de la segunda letra | Módulos de `traza/` |
 | Código modular, comentado y con convención AAPCS64 | Secciones 3.1 y 3.4 |
-| Repositorio con historial de commits | GitHub `ACYE1A-P2-VD2026-20200081` |
+| Repositorio con historial de commits | GitHub `https://github.com/Dany192003/ACYE1A-P2-VD2026-20200081.git` |

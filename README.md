@@ -100,7 +100,7 @@ Las imágenes de prueba se generan con Paint de Windows o KolourPaint, guardadas
 
 ## Documentación
 
-La explicación de la arquitectura, el flujo del menú, las rutinas principales, las fórmulas de los filtros, el formato de la cabecera BMP, el procedimiento de ocultación y extracción, el diagrama de flujo, las pruebas y los errores controlados está en [`docs/documentacion_tecnica.md`](docs/documentacion_tecnica.md).
+La explicación de la arquitectura, el flujo del menú, las rutinas principales, las fórmulas de los filtros, el formato de la cabecera BMP, el procedimiento de ocultación y extracción, el diagrama de flujo, las pruebas y los errores controlados está en [`documentacion_tecnica.md`](documentacion_tecnica.md).
 
 ## Resumen técnico
 
