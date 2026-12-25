@@ -82,9 +82,11 @@ Las imágenes de prueba se generan con Paint de Windows o KolourPaint, guardadas
 ```
 .
 ├── Makefile
-├── include/
-│   ├── consts.inc            constantes compartidas
-│   └── macros.inc            macro CARGAR_DIRECCION
+├── README.md
+├── .gitignore
+├── documentacion_tecnica.md
+├── docs/
+├── include/                  constantes compartidas y macro CARGAR_DIRECCION
 ├── src/
 │   ├── main.s                punto de entrada y bucle del menú
 │   ├── consola/              entrada y salida de consola
@@ -93,9 +95,6 @@ Las imágenes de prueba se generan con Paint de Windows o KolourPaint, guardadas
 │   ├── filtros/              sepia, grises, negativo y recorrido de píxeles
 │   ├── esteganografia/       ocultar y extraer mensajes
 │   └── traza/                impresión paso a paso de los cálculos
-├── docs/
-│   ├── documentacion_tecnica.md
-│   └── evidencias/           capturas de ejecución
 └── tests/                    imágenes BMP de prueba
 ```
 
