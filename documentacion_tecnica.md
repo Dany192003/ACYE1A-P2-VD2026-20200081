@@ -1,10 +1,8 @@
 # Documentación técnica
 
 **Proyecto 2: Editor de imágenes y Esteganografía en ARM64**
-
 Arquitectura de Computadores y Ensambladores 1, Facultad de Ingeniería, USAC
-Estudiante: Edwin Danilo Jerónimo Tomás
-carnet: 20200081
+Estudiante: Edwin Danilo Jerónimo Tomás, carnet 20200081
 
 ## Índice
 
@@ -65,23 +63,25 @@ El `Makefile` detecta automáticamente todos los `.s` de `src/` y de sus subcarp
 ### 3.1 Estructura de carpetas y módulos
 
 ```
-├── docs
-├── include
-│   ├── consts.inc
-│   └── macros.inc
-├── src
-│   ├── consola
+.
+├── docs/
+│   └── evidencias/               capturas de ejecución
+├── include/
+│   ├── consts.inc                constantes compartidas
+│   └── macros.inc                macro CARGAR_DIRECCION
+├── src/
+│   ├── consola/
 │   │   ├── consola_imprimir.s
 │   │   └── consola_leer.s
-│   ├── esteganografia
+│   ├── esteganografia/
 │   │   ├── esteganografia_extraer.s
 │   │   └── esteganografia_ocultar.s
-│   ├── filtros
+│   ├── filtros/
 │   │   ├── filtro_grises.s
 │   │   ├── filtro_negativo.s
 │   │   ├── filtro_recorrido.s
 │   │   └── filtro_sepia.s
-│   ├── imagen
+│   ├── imagen/
 │   │   ├── bmp_cabecera.s
 │   │   ├── bmp_cargar.s
 │   │   ├── bmp_geometria.s
@@ -89,19 +89,17 @@ El `Makefile` detecta automáticamente todos los `.s` de `src/` y de sus subcarp
 │   │   ├── datos_imagen.s
 │   │   ├── ruta_entrada.s
 │   │   └── ruta_salida.s
-│   ├── menu
+│   ├── menu/
 │   │   ├── menu_mostrar.s
 │   │   └── menu_opcion.s
-│   ├── traza
+│   ├── traza/
 │   │   ├── traza_comun.s
 │   │   ├── traza_grises.s
 │   │   ├── traza_negativo.s
 │   │   ├── traza_ocultar.s
 │   │   └── traza_sepia.s
-│   └── main.s
-├── tests
-│   ├── imagen_5x3.bmp
-│   └── imagen_64x64.bmp
+│   └── main.s                    punto de entrada y bucle del menú
+├── tests/                        imágenes BMP de prueba
 ├── documentacion_tecnica.md
 ├── .gitignore
 ├── Makefile
@@ -345,7 +343,7 @@ Cada canal es un byte de 0 a 255. Cambiar su bit menos significativo altera el t
 
 ### 7.2 Ocultar (`esteganografia_ocultar.s`)
 
-1. `pedir_mensaje_ocultar` lee el mensaje (máximo 99 caracteres), reemplaza el salto de línea final por 0x00 y devuelve su longitud. Un mensaje vacío se rechaza.
+1. `pedir_mensaje_ocultar` lee el mensaje (máximo 99 caracteres), reemplaza el salto de línea final por 0x00 y devuelve su longitud. Si el mensaje está vacío (solo Enter), el programa vuelve al menú sin ocultar nada.
 2. `validar_capacidad_ocultar` comprueba:
    ```
    (longitud + 1) × 8 ≤ ancho × alto × 3
@@ -483,7 +481,6 @@ Las rutinas públicas siguen la convención descrita en 3.4. "Modifica" lista lo
 | Las dimensiones del BMP son demasiado grandes | Dimensión mayor que 16 777 216 |
 | El offset de píxeles no es válido o el archivo está incompleto | Offset menor que 54 o matriz fuera del archivo |
 | Opción inválida. Ingrese un número del 1 al 6 | Entrada del menú fuera de rango o con más de un carácter |
-| El mensaje no puede estar vacío | Se pulsó solo Enter al pedir el mensaje |
 | El mensaje no cabe en la imagen | `(longitud + 1) × 8` supera `ancho × alto × 3` |
 | La imagen no contiene un mensaje válido | No apareció el nulo en 100 caracteres o la imagen se acabó |
 | No se pudo crear el archivo de salida | `openat` de salida falló (por ejemplo, carpeta de solo lectura) |
@@ -594,4 +591,4 @@ Limitaciones conocidas:
 | Menú de 6 opciones que vuelve tras cada operación | `main.s` |
 | Impresión del cálculo del primer píxel y de la segunda letra | Módulos de `traza/` |
 | Código modular, comentado y con convención AAPCS64 | Secciones 3.1 y 3.4 |
-| Repositorio con historial de commits | GitHub `https://github.com/Dany192003/ACYE1A-P2-VD2026-20200081.git` |
+| Repositorio con historial de commits | GitHub `ACYE1A-P2-VD2026-20200081` |
